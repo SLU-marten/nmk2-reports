@@ -1,0 +1,84 @@
+Overview	Authorship	Study title	Habitat suitability modelling for Baltic coastal fish
+Overview	Authorship	Author names	tobefilledbyuser
+Overview	Authorship	Contact	tobefilledbyuser
+Overview	Authorship	Study link	tobefilledbyuser
+Overview	Model objective	Model objective	Mapping environmental suitability for focal species in Swedish coastal waters
+Overview	Model objective	Target output	Ensemble presence probability map + TSS-thresholded presence/absence raster
+Overview	Focal Taxon	Focal Taxon	skarpsill
+Overview	Location	Location	Swedish Baltic coastal waters
+Overview	Scale of Analysis	Spatial extent	xmin=262300, xmax=921550, ymin=6128250, ymax=7331500 (EPSG:3006 (SWEREF99 TM))
+Overview	Scale of Analysis	Spatial resolution	250.0 x 250.0 m
+Overview	Scale of Analysis	Temporal extent	Observations 2000-2025
+Overview	Scale of Analysis	Temporal resolution	Annual observations; multi-year climatological mean for prediction
+Overview	Scale of Analysis	Boundary	Swedish Exclusive Economic Zone coastal extent
+Overview	Biodiversity data	Observation type	Catch-per-unit-effort presence/absence at detonation-survey stations
+Overview	Biodiversity data	Response data type	presence-absence
+Overview	Predictors	Predictor types	Environmental (bathymetry, salinity, temperature, wave, siktdjup, distance-to-sea); climate (per-year SST derivatives)
+Overview	Hypotheses	Hypotheses	Species distribution is constrained by depth, temperature, salinity and wave exposure
+Overview	Assumptions	Model assumptions	Catch surveys give unbiased presence/absence per station; predictors representative of habitat experienced
+Overview	Algorithms	Modelling techniques	GAM, GLM, RF, XGBOOST
+Overview	Algorithms	Model complexity	OPT.strategy = user.defined
+Overview	Algorithms	Model averaging	EMcaByTSS, EMcvByTSS, EMmeanByTSS, EMwmeanByTSS
+Overview	Workflow	Model workflow	format -> fit -> CV eval -> ensemble (EMmean/EMcv/EMca/EMwmean) -> project to grid -> binary threshold
+Overview	Software	Software	biomod2 v4.3.4.5
+Overview	Software	Code availability	Project code: github.com/SLU-marten/Ilaria_sdm
+Overview	Software	Data availability	Observations: SLU Aqua kustfiskdata (df_clean.csv, restricted). Environmental rasters: SMHI + SLU Aqua bathymetry.
+Data	Biodiversity data	Taxon names	skarpsill
+Data	Biodiversity data	Taxonomic reference system	Dyntaxa (SLU Artdatabanken) / FishBase
+Data	Biodiversity data	Ecological level	Individual presence/absence per catch event
+Data	Biodiversity data	Data sources	SLU Aqua kustfiskdata (detonation-based coastal fish surveys)
+Data	Biodiversity data	Sampling design	Stratified coastal sampling at fixed stations, annually revisited
+Data	Biodiversity data	Sample size	NA
+Data	Biodiversity data	Clipping	Stations outside predictor coverage dropped via complete.cases; year range 2000-2025
+Data	Biodiversity data	Scaling	none
+Data	Biodiversity data	Cleaning	FS == tot, age_group == yoy, year in [2000,2025], depth parsed from character, raster fallback for NA depth
+Data	Biodiversity data	Absence data	NA true absences (not pseudo-absences)
+Data	Biodiversity data	Background data	none (genuine presence/absence data)
+Data	Biodiversity data	Errors and biases	Imperfect detection; survey stations biased toward accessible coast
+Data	Data partitioning	Training data	3 CV repetitions, 80% training per split (random CV)
+Data	Data partitioning	Validation data	20% held-out per CV repetition
+Data	Data partitioning	Test data	None (CV-only evaluation)
+Data	Predictor variables	Predictor variables	depth, slope, dist_10m, dist_offshore_5km, enclosure_index, siktdjup, current_speed_mean, upwelling_index_summer, wave_hs_mean, landuse_agri_pct_diffusion_v2, nutrient_load_index_diffusion_v2, runoff_annual_diffusion_v2, salinity_mean_summer, sst_mean_summer, sst_degree_days_over10_summer, protocol_high
+Data	Predictor variables	Data sources	SMHI oceanographic model (salinity, temperature, wave), SLU Aqua bathymetry/coastline distance, per-year SST derivatives
+Data	Predictor variables	Spatial extent	xmin=262300, xmax=921550, ymin=6128250, ymax=7331500
+Data	Predictor variables	Spatial resolution	250.0 x 250.0 m
+Data	Predictor variables	Coordinate reference system	EPSG:3006 (SWEREF99 TM)
+Data	Predictor variables	Temporal extent	Static rasters: long-term means. Temporal rasters: salinity_250m, sst_degree_days_over10_250m, sst_mean_250m (annual per-year values for observations; multi-year mean 2000-2024 for projection)
+Data	Predictor variables	Temporal resolution	Annual files per temporal predictor; single layer for static predictors
+Data	Predictor variables	Data processing	CRS re-stamped from WKT name via CRS_NAME_TO_EPSG; reprojection to EPSG:3006 grid (bilinear); per-observation year matching for temporal predictors
+Data	Predictor variables	Errors and biases	Interpolated from coarse oceanographic models; edge effects near coast
+Data	Predictor variables	Dimension reduction	None (VIF + pairwise correlations reported as diagnostics, no automated removal)
+Data	Transfer data	Data sources	
+Data	Transfer data	Spatial extent	
+Data	Transfer data	Spatial resolution	
+Data	Transfer data	Temporal extent	
+Data	Transfer data	Temporal resolution	
+Data	Transfer data	Models and scenarios	
+Data	Transfer data	Data processing	
+Data	Transfer data	Quantification of Novelty	
+Model	Variable pre-selection	Variable pre-selection	
+Model	Multicollinearity	Multicollinearity	
+Model	Model settings	Model settings (fitting)	
+Model	Model settings	Model settings (extrapolation)	
+Model	Model estimates	Coefficients	
+Model	Model estimates	Parameter uncertainty	
+Model	Model estimates	Variable importance	
+Model	Model selection - model averaging - ensembles	Model selection	
+Model	Model selection - model averaging - ensembles	Model averaging	
+Model	Model selection - model averaging - ensembles	Model ensembles	
+Model	Analysis and Correction of non-independence	Spatial autocorrelation	
+Model	Analysis and Correction of non-independence	Temporal autocorrelation	
+Model	Analysis and Correction of non-independence	Nested data	
+Model	Threshold selection	Threshold selection	
+Assessment	Performance statistics	Performance on training data	AUCroc, BOYCE, TSS for all models
+Assessment	Performance statistics	Performance on validation data	AUCroc, BOYCE, TSS for all models
+Assessment	Performance statistics	Performance on test data	AUCroc, BOYCE, TSS for all models
+Assessment	Plausibility check	Response shapes	Response curves
+Assessment	Plausibility check	Expert judgement	
+Prediction	Prediction output	Prediction unit	
+Prediction	Prediction output	Post-processing	
+Prediction	Uncertainty quantification	Algorithmic uncertainty	
+Prediction	Uncertainty quantification	Input data uncertainty	
+Prediction	Uncertainty quantification	Parameter uncertainty	
+Prediction	Uncertainty quantification	Scenario uncertainty	
+Prediction	Uncertainty quantification	Novel environments	
